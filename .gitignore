@@ -1,0 +1,25 @@
+# מפתחות - לעולם לא
+.env
+
+# השיחות, הדאטה והפלטים של המשתמש
+context/
+calls/
+whatsapp/
+outputs/
+.cache/
+leads*.csv
+*.pdf
+
+# תיקיית הצילום, המחקר והתכנון - לא לריפו הציבורי
+demo/
+research/
+.filming/
+script/
+publishing/
+VIDEO.md
+*תסריט*.md
+
+# מערכת
+.DS_Store
+__pycache__/
+*.bak
