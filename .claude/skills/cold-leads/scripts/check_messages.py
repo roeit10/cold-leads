@@ -21,7 +21,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("leads"); ap.add_argument("--sender", required=True)
 a = ap.parse_args()
 leads = json.loads(Path(a.leads).read_text(encoding="utf-8"))
-PRICE = re.compile(r"(\d[\d,.]*\s*(₪|ש\"ח|ש״ח|שקל|%|\$))|(₪\s*\d)|הנחה|מבצע|חינם|במחיר|רק היום")
+PRICE = re.compile(r"(\d[\d,.]*\s*(₪|ש\"ח|ש״ח|שקל|%|\$))|(₪\s*\d)|הנחה|מבצע|חינם|מחיר|רק היום|רק השבוע")
 LINK = re.compile(r"https?://|www\.|\.co\.il|\.com\b|\.io\b|bit\.ly", re.I)
 OPTOUT = re.compile(r"הסר|לא רלוונטי|לא מעוניינ|לא מתאים לך|פשוט תכתב|תענ[הו] לא")
 bad = 0; checked = 0
