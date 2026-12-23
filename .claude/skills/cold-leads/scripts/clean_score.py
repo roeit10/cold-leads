@@ -45,12 +45,14 @@ def domain(url):
 # a social page, link hub, chat or booking platform in the "website" field is not a website of their own
 NOT_A_SITE = ("instagram.com", "facebook.com", "fb.com", "fb.me", "tiktok.com", "wa.me", "whatsapp.com", "linktr.ee",
               "youtube.com", "t.me", "google.com", "goo.gl", "bit.ly", "calmark.io", "calmark.co.il", "booksy.com",
-              "fresha.com", "easy.co.il", "d.co.il", "b144.co.il", "waze.com")
+              "fresha.com", "cal.mk", "point-app.net", "amjo.io", "zenat.app", "easy.co.il", "d.co.il", "b144.co.il",
+              "israelbusinessguide.com", "waze.com")
 
 
-def own_site(url):
+def own_site(url, shared=()):
+    """shared = domains that 3+ different places in this run point to: a directory or platform we don't know by name"""
     d = domain(url or "")
-    return bool(d) and not any(d == x or d.endswith("." + x) for x in NOT_A_SITE)
+    return bool(d) and d not in shared and not any(d == x or d.endswith("." + x) for x in NOT_A_SITE)
 
 
 def first(lst):
@@ -90,6 +92,10 @@ def main():
     rubric = json.loads(Path(a.rubric).read_text(encoding="utf-8"))
     keep = [k.strip().lower() for k in a.keep.split(",") if k.strip()]
     today = date.today().strftime("%d.%m.%Y")
+    places = {}
+    for it in raw:
+        places.setdefault(domain(it.get("website") or ""), set()).add(it.get("placeId"))
+    shared = {d for d, ids in places.items() if d and len(ids) >= 3}
     seen_id, seen_phone, seen_dom = set(), set(), set()
     leads, dropped = [], {"כפילות": 0, "סגור": 0, "לא בקטגוריה": 0}
     for it in raw:
@@ -100,7 +106,7 @@ def main():
             dropped["לא בקטגוריה"] += 1; continue
         ph, kind = phone(it.get("phoneUnformatted") or it.get("phone"))
         web = it.get("website") or ""
-        site = web if own_site(web) else ""
+        site = web if own_site(web, shared) else ""
         dom = domain(site)
         pid = it.get("placeId") or ""
         if (pid and pid in seen_id) or (ph and ph in seen_phone) or (dom and dom in seen_dom):
@@ -115,7 +121,7 @@ def main():
              "מקור": f"{a.source} (ציבורי)", "תאריך איסוף": today,
              "הערות": f"במקום אתר: {web}" if web and not site else ""}
         p["ציון"], p["למה הציון"] = score(p, rubric)
-        p["_reviews"] = [rv.get("text", "") for rv in (it.get("reviews") or []) if rv.get("text")][:3]
+        p["_reviews"] = [re.sub(r"\s*<br\s*/?>\s*", " ", rv["text"]) for rv in (it.get("reviews") or []) if rv.get("text")][:3]
         leads.append(p)
     leads.sort(key=lambda x: (-x["ציון"], -(x["ביקורות"] or 0)))
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
