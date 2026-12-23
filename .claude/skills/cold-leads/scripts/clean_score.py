@@ -45,7 +45,7 @@ def domain(url):
 # a social page, link hub, chat or booking platform in the "website" field is not a website of their own
 NOT_A_SITE = ("instagram.com", "facebook.com", "fb.com", "fb.me", "tiktok.com", "wa.me", "whatsapp.com", "linktr.ee",
               "youtube.com", "t.me", "google.com", "goo.gl", "bit.ly", "calmark.io", "calmark.co.il", "booksy.com",
-              "fresha.com", "cal.mk", "point-app.net", "amjo.io", "zenat.app", "easy.co.il", "d.co.il", "b144.co.il",
+              "fresha.com", "cal.mk", "point-app.net", "amjo.io", "zenat.app", "shmormakom.com", "easy.co.il", "d.co.il", "b144.co.il",
               "israelbusinessguide.com", "waze.com")
 
 
